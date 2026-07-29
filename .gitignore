@@ -1,2 +1,5 @@
 cloudflared/*.json
 cloudflared/cert.pem
+.env
+.env.*
+!.env.example
