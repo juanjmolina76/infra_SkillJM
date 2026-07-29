@@ -1,0 +1,11 @@
+tunnel: 32b96996-a30a-4f8c-af3a-50d720f8624a
+credentials-file: /etc/cloudflared/32b96996-a30a-4f8c-af3a-50d720f8624a.json
+
+ingress:
+  - hostname: api.juanzito.work
+    service: http://juanzito-api:4000
+
+  - hostname: sheets.juanzito.work
+    service: http://juanzitosheets:5000
+    
+  - service: http_status:404

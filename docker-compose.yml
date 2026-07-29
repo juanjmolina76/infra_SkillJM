@@ -1,0 +1,45 @@
+services:
+  juanzito-api:
+    build: ../SkillJuanM_Replit
+    container_name: juanzito-api
+    restart: unless-stopped
+    env_file:
+      - ../SkillJuanM_Replit/.env
+    ports:
+      - "4000:4000"
+    networks:
+      - juanzito-network
+
+  juanzitosheets:
+    build: ../SkillJM_googlesheets
+    container_name: juanzitosheets
+    restart: unless-stopped
+    env_file:
+      - ../SkillJM_googlesheets/.env
+    ports:
+      - "5000:5000"
+    networks:
+      - juanzito-network
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+
+    depends_on:
+      - juanzito-api
+      - juanzitosheets
+
+    command: tunnel --no-autoupdate run
+
+    volumes:
+      - ./cloudflared:/etc/cloudflared
+
+    networks:
+      - juanzito-network
+
+    profiles:
+      - cloudflare
+
+networks:
+  juanzito-network:
